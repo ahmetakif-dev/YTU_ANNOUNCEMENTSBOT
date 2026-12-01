@@ -2,8 +2,8 @@ name: YTU Announcement Tracker
 
 on:
   schedule:
-    # EVERY 30 MINUTES, CHECK FOR NEW ANNOUNCEMENTS
-    - cron: '*/30 * * * *'
+    # EVERY 4 HOURS, CHECK FOR NEW ANNOUNCEMENTS
+    - cron: '0 6,10,14 * * 1-5'
   # Allows manual triggering of the workflow from the GitHub Actions tab
   workflow_dispatch:
 
