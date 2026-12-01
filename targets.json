@@ -1,0 +1,17 @@
+{
+  "ERASMUS": {
+    "name": "YTÜ Erasmus+ Birimi",
+    "url": "https://erasmus.yildiz.edu.tr",
+    "selector": "div.middle-news div.list-group a"
+  },
+  "YDY": {
+    "name": "YTÜ Yabancı Diller Yüksekokulu",
+    "url": "https://ybd.yildiz.edu.tr",
+    "selector": "div.announcement div.date-link a"
+  },
+  "OGI": {
+    "name": "YTÜ Öğrenci İşleri Daire Başkanlığı",
+    "url": "https://ogi.yildiz.edu.tr",
+    "selector": "div.announcement div.date-link a"
+  }
+}
