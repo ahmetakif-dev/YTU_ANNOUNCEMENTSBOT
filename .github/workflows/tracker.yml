@@ -2,9 +2,7 @@ name: YTU Announcement Tracker
 
 on:
   schedule:
-    # EVERY 4 HOURS, CHECK FOR NEW ANNOUNCEMENTS
-    - cron: '0 6,10,14 * * 1-5'
-  # Allows manual triggering of the workflow from the GitHub Actions tab
+    - cron: '0 6,10,14 * * *'
   workflow_dispatch:
 
 # This workflow requires write permissions to the repository contents in order to commit changes to the state.json file.
