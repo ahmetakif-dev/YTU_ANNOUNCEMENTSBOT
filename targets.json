@@ -1,17 +1,183 @@
 {
-  "ERASMUS": {
-    "name": "YTÜ Erasmus+ Birimi",
-    "url": "https://erasmus.yildiz.edu.tr",
-    "selector": "div.middle-news div.list-group a"
+  "settings": {
+    "enable_ytu_announcements": false,
+    "exclude_youtube_shorts": true,
+    "excerpt_max_length": 280,
+    "use_small_media_preview": true,
+    "max_seen_ids_per_source": 1500,
+    "request_timeout_seconds": 15,
+    "max_new_posts_per_source": 10
   },
-  "YDY": {
-    "name": "YTÜ Yabancı Diller Yüksekokulu",
-    "url": "https://ybd.yildiz.edu.tr",
-    "selector": "div.announcement div.date-link a"
-  },
-  "OGI": {
-    "name": "YTÜ Öğrenci İşleri Daire Başkanlığı",
-    "url": "https://ogi.yildiz.edu.tr",
-    "selector": "div.announcement div.date-link a"
-  }
+  "sources": [
+    {
+      "id": "yt_onur_tirpan",
+      "name": "Onur Tırpan",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UC55jMR5jmEvvkTZNBbvYdvg",
+      "group": "tech",
+      "icon": "👨‍💻",
+      "enabled": true
+    },
+    {
+      "id": "yt_avenox",
+      "name": "Avenox",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UCHnYG8F-N7mhzFrJ22iEdJg",
+      "group": "tech",
+      "icon": "🚀",
+      "enabled": true
+    },
+    {
+      "id": "yt_avenox_kesitler",
+      "name": "Avenox – Yayın Kesitleri",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UCSsof6M4CRLgJ7Iy_ln6CCQ",
+      "group": "tech",
+      "icon": "✂️",
+      "enabled": true
+    },
+    {
+      "id": "yt_yildiz_dikme",
+      "name": "Yıldız Dikme",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UCjMMpIfNMakJk4JKqyM5NQQ",
+      "group": "tech",
+      "icon": "🌟",
+      "enabled": true
+    },
+    {
+      "id": "yt_maymun_akli",
+      "name": "Maymun Aklı",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UCs9A9jQWc4kdaw5IKe5hRyA",
+      "group": "tech",
+      "icon": "🐒",
+      "enabled": true
+    },
+    {
+      "id": "yt_anthropic",
+      "name": "Anthropic",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA",
+      "group": "tech",
+      "icon": "🅰️",
+      "enabled": true
+    },
+    {
+      "id": "yt_claude",
+      "name": "Claude",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UCV03SRZXJEz-hchIAogeJOg",
+      "group": "tech",
+      "icon": "🟣",
+      "enabled": true
+    },
+    {
+      "id": "web_anthropic",
+      "name": "Anthropic",
+      "platform": "Web",
+      "fetcher_type": "sitemap",
+      "url": "https://www.anthropic.com/sitemap.xml",
+      "url_prefixes": [
+        "https://www.anthropic.com/news/",
+        "https://www.anthropic.com/research/"
+      ],
+      "group": "tech",
+      "icon": "🅰️",
+      "enabled": true
+    },
+    {
+      "id": "yt_openai",
+      "name": "OpenAI",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
+      "group": "tech",
+      "icon": "🤖",
+      "enabled": true
+    },
+    {
+      "id": "web_openai",
+      "name": "OpenAI",
+      "platform": "Web",
+      "fetcher_type": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "group": "tech",
+      "icon": "🤖",
+      "enabled": true
+    },
+    {
+      "id": "yt_google_deepmind",
+      "name": "Google DeepMind",
+      "platform": "YouTube",
+      "fetcher_type": "youtube",
+      "channel_id": "UCP7jMXSY2xbc3KCAE0MHQ-A",
+      "group": "tech",
+      "icon": "✨",
+      "enabled": true
+    },
+    {
+      "id": "web_google_deepmind",
+      "name": "Google DeepMind",
+      "platform": "Web",
+      "fetcher_type": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "group": "tech",
+      "icon": "✨",
+      "enabled": true
+    },
+    {
+      "id": "web_google_ai",
+      "name": "Google AI",
+      "platform": "Web",
+      "fetcher_type": "rss",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "group": "tech",
+      "icon": "✨",
+      "enabled": true
+    },
+    {
+      "id": "YTU_ERASMUS",
+      "name": "YTÜ Erasmus+ Birimi",
+      "platform": "Web",
+      "fetcher_type": "html_selector",
+      "url": "https://erasmus.yildiz.edu.tr",
+      "selector": "div.middle-news div.list-group a",
+      "group": "ytu_announcements",
+      "icon": "🏛️",
+      "verify_ssl": false,
+      "enabled": true
+    },
+    {
+      "id": "YTU_YDY",
+      "name": "YTÜ Yabancı Diller Yüksekokulu",
+      "platform": "Web",
+      "fetcher_type": "html_selector",
+      "url": "https://ybd.yildiz.edu.tr",
+      "selector": "div.announcement div.date-link a",
+      "group": "ytu_announcements",
+      "icon": "🏛️",
+      "verify_ssl": false,
+      "enabled": true
+    },
+    {
+      "id": "YTU_OGI",
+      "name": "YTÜ Öğrenci İşleri Daire Başkanlığı",
+      "platform": "Web",
+      "fetcher_type": "html_selector",
+      "url": "https://ogi.yildiz.edu.tr",
+      "selector": "div.announcement div.date-link a",
+      "group": "ytu_announcements",
+      "icon": "🏛️",
+      "verify_ssl": false,
+      "enabled": true
+    }
+  ]
 }

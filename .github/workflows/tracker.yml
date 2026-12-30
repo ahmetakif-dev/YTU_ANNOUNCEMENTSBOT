@@ -1,38 +1,41 @@
-name: YTU Announcement Tracker
+name: Tech News & Creator Tracker
 
 on:
   schedule:
-    - cron: '0 6,10,14 * * *'
+    # Runs every 30 minutes (free & unlimited on public GitHub repositories)
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
-# This workflow requires write permissions to the repository contents in order to commit changes to the state.json file.
+# Write permission is required to auto-commit updates to state.json
 permissions:
   contents: write
 
 jobs:
-  check-announcements:
+  track-updates:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Repoyu İndir (Checkout)
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Python Kurulumu
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Gerekli Kütüphaneleri Yükle
+      - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Botu Çalıştır
+      - name: Run tracker bot
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # Optional: override settings.enable_ytu_announcements via repository variable
+          ENABLE_YTU_ANNOUNCEMENTS: ${{ vars.ENABLE_YTU_ANNOUNCEMENTS }}
         run: python BOT.py
 
-      - name: Değişen state.json Dosyasını Kaydet (Auto-Commit)
+      - name: Commit updated state.json
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
