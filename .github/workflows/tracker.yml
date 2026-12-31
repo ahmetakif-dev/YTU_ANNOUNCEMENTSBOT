@@ -2,9 +2,14 @@ name: Tech News & Creator Tracker
 
 on:
   schedule:
-    # Runs every 30 minutes (free & unlimited on public GitHub repositories)
-    - cron: '*/30 * * * *'
+    # Off-peak minutes (13 and 43 past the hour) to avoid GitHub Actions :00/:30 cron congestion
+    - cron: '13,43 * * * *'
   workflow_dispatch:
+
+# Prevent overlapping scheduled + workflow_dispatch runs from racing on state.json
+concurrency:
+  group: tech-news-tracker
+  cancel-in-progress: false
 
 # Write permission is required to auto-commit updates to state.json
 permissions:
@@ -40,4 +45,8 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add state.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update state.json" && git push)
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "chore: update state.json"
+            git pull --rebase origin master
+            git push
+          fi
